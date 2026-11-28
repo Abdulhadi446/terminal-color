@@ -1,10 +1,10 @@
-# termfluid
+# terminal-color
 
 **The WebGL Fluid Simulation, but it lives in your terminal.** Colourful, swirly,
 mouse-driven ink and smoke — CPU only, fully multithreaded, no GPU, no GUI
 libraries, ~3 ms per frame at the default settings.
 
-![termfluid demo — swirling truecolor ink in a terminal](demo.gif)
+![terminal-color demo — swirling truecolor ink in a terminal](demo.gif)
 
 <p>
   <img alt="Rust" src="https://img.shields.io/badge/Rust-2021-000000?logo=rust">
@@ -34,28 +34,54 @@ an external SIGINT/SIGTERM).
 Requires Rust stable (edition 2021) and any terminal with truecolor + UTF-8 +
 mouse reporting. No system libraries, no build scripts.
 
-```sh
-# from the project directory (no crate is published yet)
-cargo build --release        # ~15 s with fat LTO
-./target/release/termfluid
+### Linux / macOS (one line)
 
-# or put it on your PATH
+```sh
+curl -fsSL https://raw.githubusercontent.com/Abdulhadi446/terminal-color/main/install.sh | bash
+```
+
+`install.sh` builds the release binary, installs `terminal-color` into
+`~/.local/bin`, adds that directory to your `PATH` (`.bashrc`, `.zshrc`,
+`.profile`) when it is missing, and drops a desktop entry so the app can be
+launched from a menu.
+
+### From a clone
+
+```sh
+git clone https://github.com/Abdulhadi446/terminal-color.git
+cd terminal-color
+
+./install.sh                    # ~/.local/bin
+sudo ./install.sh --system      # /usr/local/bin
+./install.sh --prefix "$HOME/.bin"
+```
+
+Add `--offline` if the crates.io index is unreachable but your local cargo
+registry cache is warm.
+
+### Manual
+
+```sh
+cargo build --release        # ~15 s with fat LTO
+./target/release/terminal-color
+
+# or put it on your PATH (no crate is published on crates.io)
 cargo install --path .
-termfluid
+terminal-color
 ```
 
 `--demo` runs the app with a self-driving pen instead of waiting for input:
 
 ```sh
-termfluid --demo     # fills the screen on its own, q still quits
+terminal-color --demo     # fills the screen on its own, q still quits
 ```
 
 Headless benchmark of the exact same pipeline (no TTY needed):
 
 ```sh
-termfluid --bench                                  # 160x48 cells, 128 sim res
-termfluid --bench --res 256 --frames 300
-termfluid --bench --cols 200 --rows 60 --res 128
+terminal-color --bench                                  # 160x48 cells, 128 sim res
+terminal-color --bench --res 256 --frames 300
+terminal-color --bench --cols 200 --rows 60 --res 128
 ```
 
 `--help` prints the flag list and the key map.
@@ -84,7 +110,7 @@ it is meant to be one.
 Drag the mouse anywhere and ink follows you. Arrow keys move a virtual cursor
 if you would rather not use a mouse.
 
-`termfluid --demo` hands the pen to the simulation instead: it draws smooth
+`terminal-color --demo` hands the pen to the simulation instead: it draws smooth
 strokes across the field, re-aimed every few seconds with a new colour every
 second or so, so the screen fills up with no input at all. Mouse and keys keep
 working, and `q` still quits. The capture above was recorded this way.
@@ -362,7 +388,7 @@ laptop; `--res 512` is the "hurt me" setting.
 * Live PTY: resize larger (24→35 rows) and smaller (35→18 rows) while running —
   the frame follows the new size, no panic.
 * Quit paths `q`, `Esc`, `Ctrl+C`, external `SIGTERM`, and a forced panic
-  (`TERMFLUID_PANIC_AFTER=3 termfluid`) all leave the shell clean: alternate
+  (`TERMINAL_COLOR_PANIC_AFTER=3 terminal-color`) all leave the shell clean: alternate
   screen left, cursor shown, mouse reporting off. `SIGKILL` cannot be trapped by
   any process; that is the one case where `reset` is needed afterwards.
 * Frame-level capture: the app's ANSI output was decoded back into colour cells

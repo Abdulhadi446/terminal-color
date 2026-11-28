@@ -1,4 +1,4 @@
-//! termfluid - a Pavel Dobryakov style "WebGL Fluid Simulation" in the terminal.
+//! terminal-color - a Pavel Dobryakov style "WebGL Fluid Simulation" in the terminal.
 //!
 //! The screen is a `cols x rows*2` pixel grid rendered with the upper half block
 //! glyph ("▀"): foreground colour = top pixel, background colour = bottom pixel.
@@ -421,7 +421,7 @@ fn run_tui(demo: bool) -> io::Result<()> {
     let (c, r) = terminal::size()?;
     let mut app = App::new(c as usize, r as usize, demo);
     // Test hook for the panic-restore path (see README).
-    let panic_after: Option<u64> = std::env::var("TERMFLUID_PANIC_AFTER")
+    let panic_after: Option<u64> = std::env::var("TERMINAL_COLOR_PANIC_AFTER")
         .ok()
         .and_then(|v| v.parse().ok());
     let mut frame_no: u64 = 0;
@@ -653,7 +653,7 @@ fn run_bench(args: &[String]) -> io::Result<()> {
 
     let n = frames.max(1) as f64;
     let total: f64 = acc.iter().sum::<f64>() / n;
-    println!("termfluid bench");
+    println!("terminal-color bench");
     println!(
         "  sim {}x{}  dye {}x{}  render {}x{} cells ({}x{} px)  {} frames",
         sim.w, sim.h, sim.dw, sim.dh, cols, rows, render.pix_w, render.pix_h, frames
@@ -678,11 +678,11 @@ fn run_bench(args: &[String]) -> io::Result<()> {
 
 fn print_help() {
     println!(
-        "termfluid - fluid simulation in the terminal
+        "terminal-color - fluid simulation in the terminal
 
 USAGE:
-  termfluid [--demo] [--help]
-  termfluid --bench [--frames N] [--res R] [--cols C] [--rows R]
+  terminal-color [--demo] [--help]
+  terminal-color --bench [--frames N] [--res R] [--cols C] [--rows R]
 
 KEYS:
   mouse drag        inject velocity + colour
@@ -717,7 +717,7 @@ fn main() {
         run_tui(args.iter().any(|a| a == "--demo"))
     };
     if let Err(e) = result {
-        eprintln!("termfluid: {e}");
+        eprintln!("terminal-color: {e}");
         std::process::exit(1);
     }
 }

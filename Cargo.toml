@@ -1,5 +1,5 @@
 [package]
-name = "termfluid"
+name = "terminal-color"
 version = "0.1.0"
 edition = "2021"
 description = "Pavel Dobryakov style WebGL fluid simulation, rendered in the terminal with half blocks"
