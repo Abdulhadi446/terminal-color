@@ -1,0 +1,21 @@
+[package]
+name = "termfluid"
+version = "0.1.0"
+edition = "2021"
+description = "Pavel Dobryakov style WebGL fluid simulation, rendered in the terminal with half blocks"
+
+[dependencies]
+crossterm = "0.29"
+rand = "0.8"
+rayon = "1.12"
+# Justified extra dependency: raw mode disables ISIG, so an *external* SIGINT
+# (kill -INT, process supervisor) would otherwise leave the terminal in raw
+# mode / alternate screen. This crate traps it safely (no unsafe here).
+signal-hook = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+# panic = "abort" is deliberately NOT set: the panic hook must be able to run
+# so the terminal is restored before the process dies.
